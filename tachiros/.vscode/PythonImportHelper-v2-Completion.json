@@ -1,0 +1,490 @@
+[
+    {
+        "label": "asyncio",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "asyncio",
+        "description": "asyncio",
+        "detail": "asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timedelta",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "date",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timedelta",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timedelta",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "WebSocket",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "WebSocketDisconnect",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "JSONResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "VALID_INTERVALS",
+        "importPath": "app.db",
+        "description": "app.db",
+        "isExtraImport": true,
+        "detail": "app.db",
+        "documentation": {}
+    },
+    {
+        "label": "query_klines",
+        "importPath": "app.db",
+        "description": "app.db",
+        "isExtraImport": true,
+        "detail": "app.db",
+        "documentation": {}
+    },
+    {
+        "label": "close_pool",
+        "importPath": "app.db",
+        "description": "app.db",
+        "isExtraImport": true,
+        "detail": "app.db",
+        "documentation": {}
+    },
+    {
+        "label": "get_redis",
+        "importPath": "app.redis_client",
+        "description": "app.redis_client",
+        "isExtraImport": true,
+        "detail": "app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "channel_name",
+        "importPath": "app.redis_client",
+        "description": "app.redis_client",
+        "isExtraImport": true,
+        "detail": "app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "get_recent_bars",
+        "importPath": "app.redis_client",
+        "description": "app.redis_client",
+        "isExtraImport": true,
+        "detail": "app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "close_redis",
+        "importPath": "app.redis_client",
+        "description": "app.redis_client",
+        "isExtraImport": true,
+        "detail": "app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "asyncpg",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "asyncpg",
+        "description": "asyncpg",
+        "detail": "asyncpg",
+        "documentation": {}
+    },
+    {
+        "label": "asynccontextmanager",
+        "importPath": "contextlib",
+        "description": "contextlib",
+        "isExtraImport": true,
+        "detail": "contextlib",
+        "documentation": {}
+    },
+    {
+        "label": "httpx",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "httpx",
+        "description": "httpx",
+        "detail": "httpx",
+        "documentation": {}
+    },
+    {
+        "label": "yfinance",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "yfinance",
+        "description": "yfinance",
+        "detail": "yfinance",
+        "documentation": {}
+    },
+    {
+        "label": "CORSMiddleware",
+        "importPath": "fastapi.middleware.cors",
+        "description": "fastapi.middleware.cors",
+        "isExtraImport": true,
+        "detail": "fastapi.middleware.cors",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "importPath": "app.routers.kline",
+        "description": "app.routers.kline",
+        "isExtraImport": true,
+        "detail": "app.routers.kline",
+        "documentation": {}
+    },
+    {
+        "label": "redis.asyncio",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "redis.asyncio",
+        "description": "redis.asyncio",
+        "detail": "redis.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "logging",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "logging",
+        "description": "logging",
+        "detail": "logging",
+        "documentation": {}
+    },
+    {
+        "label": "FubonSDK",
+        "importPath": "fubon_neo.sdk",
+        "description": "fubon_neo.sdk",
+        "isExtraImport": true,
+        "detail": "fubon_neo.sdk",
+        "documentation": {}
+    },
+    {
+        "label": "Mode",
+        "importPath": "fubon_neo.sdk",
+        "description": "fubon_neo.sdk",
+        "isExtraImport": true,
+        "detail": "fubon_neo.sdk",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "kind": 5,
+        "importPath": "backend.app.routers.kline",
+        "description": "backend.app.routers.kline",
+        "peekOfCode": "router = APIRouter(prefix=\"/api/v1/kline\", tags=[\"kline\"])\n# ── 支援的商品（未來擴充時加入即可）────────────────────────────────────────\nVALID_SYMBOLS = {\"TXFR1\", \"MXFR1\"}\ndef _default_range(interval: str) -> tuple[str, str]:\n    \"\"\"若前端未指定時間範圍，給合理預設值。\"\"\"\n    now = datetime.now(timezone.utc)\n    ranges = {\n        \"1m\":  timedelta(hours=8),\n        \"5m\":  timedelta(days=5),\n        \"15m\": timedelta(days=14),",
+        "detail": "backend.app.routers.kline",
+        "documentation": {}
+    },
+    {
+        "label": "VALID_SYMBOLS",
+        "kind": 5,
+        "importPath": "backend.app.routers.kline",
+        "description": "backend.app.routers.kline",
+        "peekOfCode": "VALID_SYMBOLS = {\"TXFR1\", \"MXFR1\"}\ndef _default_range(interval: str) -> tuple[str, str]:\n    \"\"\"若前端未指定時間範圍，給合理預設值。\"\"\"\n    now = datetime.now(timezone.utc)\n    ranges = {\n        \"1m\":  timedelta(hours=8),\n        \"5m\":  timedelta(days=5),\n        \"15m\": timedelta(days=14),\n        \"1h\":  timedelta(days=60),\n        \"1d\":  timedelta(days=365),",
+        "detail": "backend.app.routers.kline",
+        "documentation": {}
+    },
+    {
+        "label": "_INTERVAL_TABLE",
+        "kind": 5,
+        "importPath": "backend.app.db",
+        "description": "backend.app.db",
+        "peekOfCode": "_INTERVAL_TABLE = {\n    \"1m\":  \"klines_1m\",\n    \"5m\":  \"klines_5m\",\n    \"15m\": \"klines_15m\",\n    \"1h\":  \"klines_1h\",\n    \"1d\":  \"klines_1d\",\n}\nVALID_INTERVALS = set(_INTERVAL_TABLE.keys())\nasync def query_klines(\n    symbol: str,",
+        "detail": "backend.app.db",
+        "documentation": {}
+    },
+    {
+        "label": "VALID_INTERVALS",
+        "kind": 5,
+        "importPath": "backend.app.db",
+        "description": "backend.app.db",
+        "peekOfCode": "VALID_INTERVALS = set(_INTERVAL_TABLE.keys())\nasync def query_klines(\n    symbol: str,\n    interval: str,\n    from_ts: str,\n    to_ts: str,\n    limit: int = 1000,\n) -> list[dict]:\n    \"\"\"\n    回傳指定 symbol / interval / 時間範圍的 K棒列表。",
+        "detail": "backend.app.db",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "backend.app.main",
+        "description": "backend.app.main",
+        "peekOfCode": "app = FastAPI(\n    title=\"Market Watch API\",\n    description=\"台股、台指期、VIX、CNN 恐慌指數、美股四大指數、日經、韓股、三大法人、K棒\",\n    version=\"2.1.0\",\n    lifespan=lifespan,\n)\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],\n    allow_credentials=True,",
+        "detail": "backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "channel_name",
+        "kind": 2,
+        "importPath": "backend.app.redis_client",
+        "description": "backend.app.redis_client",
+        "peekOfCode": "def channel_name(symbol: str, interval: str) -> str:\n    return KLINE_CHANNEL.format(symbol=symbol, interval=interval)\ndef recent_key(symbol: str, interval: str) -> str:\n    return KLINE_RECENT_KEY.format(symbol=symbol, interval=interval)\nasync def publish_bar(symbol: str, interval: str, bar: dict) -> None:\n    \"\"\"worker 呼叫：發布完成的 K棒或即時更新至 pub/sub。\"\"\"\n    r = await get_redis()\n    await r.publish(channel_name(symbol, interval), json.dumps(bar))\nasync def push_recent_bar(symbol: str, interval: str, bar: dict) -> None:\n    \"\"\"維護 Redis list：最近 RECENT_BAR_COUNT 根 K棒。\"\"\"",
+        "detail": "backend.app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "recent_key",
+        "kind": 2,
+        "importPath": "backend.app.redis_client",
+        "description": "backend.app.redis_client",
+        "peekOfCode": "def recent_key(symbol: str, interval: str) -> str:\n    return KLINE_RECENT_KEY.format(symbol=symbol, interval=interval)\nasync def publish_bar(symbol: str, interval: str, bar: dict) -> None:\n    \"\"\"worker 呼叫：發布完成的 K棒或即時更新至 pub/sub。\"\"\"\n    r = await get_redis()\n    await r.publish(channel_name(symbol, interval), json.dumps(bar))\nasync def push_recent_bar(symbol: str, interval: str, bar: dict) -> None:\n    \"\"\"維護 Redis list：最近 RECENT_BAR_COUNT 根 K棒。\"\"\"\n    r    = await get_redis()\n    key  = recent_key(symbol, interval)",
+        "detail": "backend.app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "KLINE_CHANNEL",
+        "kind": 5,
+        "importPath": "backend.app.redis_client",
+        "description": "backend.app.redis_client",
+        "peekOfCode": "KLINE_CHANNEL = \"kline:{symbol}:{interval}\"   # pub/sub 頻道名稱樣板\nKLINE_RECENT_KEY = \"kline:recent:{symbol}:{interval}\"  # 最近 N 根 K棒 list\nRECENT_BAR_COUNT = 300                         # 前端載入時 fallback 用\nasync def get_redis() -> aioredis.Redis:\n    global _client\n    if _client is None:\n        _client = aioredis.from_url(\n            os.environ.get(\"REDIS_URL\", \"redis://localhost:6379\"),\n            decode_responses=True,\n        )",
+        "detail": "backend.app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "KLINE_RECENT_KEY",
+        "kind": 5,
+        "importPath": "backend.app.redis_client",
+        "description": "backend.app.redis_client",
+        "peekOfCode": "KLINE_RECENT_KEY = \"kline:recent:{symbol}:{interval}\"  # 最近 N 根 K棒 list\nRECENT_BAR_COUNT = 300                         # 前端載入時 fallback 用\nasync def get_redis() -> aioredis.Redis:\n    global _client\n    if _client is None:\n        _client = aioredis.from_url(\n            os.environ.get(\"REDIS_URL\", \"redis://localhost:6379\"),\n            decode_responses=True,\n        )\n    return _client",
+        "detail": "backend.app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "RECENT_BAR_COUNT",
+        "kind": 5,
+        "importPath": "backend.app.redis_client",
+        "description": "backend.app.redis_client",
+        "peekOfCode": "RECENT_BAR_COUNT = 300                         # 前端載入時 fallback 用\nasync def get_redis() -> aioredis.Redis:\n    global _client\n    if _client is None:\n        _client = aioredis.from_url(\n            os.environ.get(\"REDIS_URL\", \"redis://localhost:6379\"),\n            decode_responses=True,\n        )\n    return _client\nasync def close_redis() -> None:",
+        "detail": "backend.app.redis_client",
+        "documentation": {}
+    },
+    {
+        "label": "KBarAggregator",
+        "kind": 6,
+        "importPath": "backend.worker.main",
+        "description": "backend.worker.main",
+        "peekOfCode": "class KBarAggregator:\n    \"\"\"從 Tick 流聚合成 1m K棒。\"\"\"\n    def __init__(self, symbol: str):\n        self.symbol  = symbol\n        self.bar_ts: datetime | None = None\n        self.open  = self.high = self.low = self.close = 0.0\n        self.volume = 0\n    @staticmethod\n    def _floor_1m(ts: datetime) -> datetime:\n        return ts.replace(second=0, microsecond=0, tzinfo=timezone.utc)",
+        "detail": "backend.worker.main",
+        "documentation": {}
+    },
+    {
+        "label": "make_ws_handler",
+        "kind": 2,
+        "importPath": "backend.worker.main",
+        "description": "backend.worker.main",
+        "peekOfCode": "def make_ws_handler(\n    aggregators: dict[str, KBarAggregator],\n    pool: asyncpg.Pool,\n    redis: aioredis.Redis,\n    loop: asyncio.AbstractEventLoop,\n):\n    \"\"\"\n    fubon_neo WebSocket 訊息處理器（同步 callback，內部用 run_coroutine_threadsafe）。\n    trades channel 訊息格式（預期）：\n    {",
+        "detail": "backend.worker.main",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "kind": 5,
+        "importPath": "backend.worker.main",
+        "description": "backend.worker.main",
+        "peekOfCode": "log = logging.getLogger(\"kline_worker\")\n# ── 環境變數 ──────────────────────────────────────────────────────────────────\nDATABASE_URL    = os.environ[\"DATABASE_URL\"]\nREDIS_URL       = os.environ.get(\"REDIS_URL\", \"redis://localhost:6379\")\n# 富邦登入憑證（不存程式碼，從 .env 讀）\nFUBON_ID        = os.environ[\"FUBON_ID\"]\nFUBON_PASSWORD  = os.environ[\"FUBON_PASSWORD\"]\nFUBON_CERT_PATH = os.environ[\"FUBON_CERT_PATH\"]   # 容器內路徑，e.g. /certs/pfx.pfx\nFUBON_CERT_PASS = os.environ[\"FUBON_CERT_PASS\"]\nSYMBOLS = [\"TXFR1\", \"MXFR1\"]",
+        "detail": "backend.worker.main",
+        "documentation": {}
+    },
+    {
+        "label": "FUBON_CERT_PATH",
+        "kind": 5,
+        "importPath": "backend.worker.main",
+        "description": "backend.worker.main",
+        "peekOfCode": "FUBON_CERT_PATH = os.environ[\"FUBON_CERT_PATH\"]   # 容器內路徑，e.g. /certs/pfx.pfx\nFUBON_CERT_PASS = os.environ[\"FUBON_CERT_PASS\"]\nSYMBOLS = [\"TXFR1\", \"MXFR1\"]\n# ── 1m K棒聚合器 ──────────────────────────────────────────────────────────────\nclass KBarAggregator:\n    \"\"\"從 Tick 流聚合成 1m K棒。\"\"\"\n    def __init__(self, symbol: str):\n        self.symbol  = symbol\n        self.bar_ts: datetime | None = None\n        self.open  = self.high = self.low = self.close = 0.0",
+        "detail": "backend.worker.main",
+        "documentation": {}
+    },
+    {
+        "label": "FUBON_CERT_PASS",
+        "kind": 5,
+        "importPath": "backend.worker.main",
+        "description": "backend.worker.main",
+        "peekOfCode": "FUBON_CERT_PASS = os.environ[\"FUBON_CERT_PASS\"]\nSYMBOLS = [\"TXFR1\", \"MXFR1\"]\n# ── 1m K棒聚合器 ──────────────────────────────────────────────────────────────\nclass KBarAggregator:\n    \"\"\"從 Tick 流聚合成 1m K棒。\"\"\"\n    def __init__(self, symbol: str):\n        self.symbol  = symbol\n        self.bar_ts: datetime | None = None\n        self.open  = self.high = self.low = self.close = 0.0\n        self.volume = 0",
+        "detail": "backend.worker.main",
+        "documentation": {}
+    },
+    {
+        "label": "SYMBOLS",
+        "kind": 5,
+        "importPath": "backend.worker.main",
+        "description": "backend.worker.main",
+        "peekOfCode": "SYMBOLS = [\"TXFR1\", \"MXFR1\"]\n# ── 1m K棒聚合器 ──────────────────────────────────────────────────────────────\nclass KBarAggregator:\n    \"\"\"從 Tick 流聚合成 1m K棒。\"\"\"\n    def __init__(self, symbol: str):\n        self.symbol  = symbol\n        self.bar_ts: datetime | None = None\n        self.open  = self.high = self.low = self.close = 0.0\n        self.volume = 0\n    @staticmethod",
+        "detail": "backend.worker.main",
+        "documentation": {}
+    }
+]

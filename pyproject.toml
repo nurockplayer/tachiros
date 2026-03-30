@@ -1,0 +1,33 @@
+[tool.ruff]
+# 排除不需要檢查的目錄
+exclude = [
+    ".git",
+    ".next",
+    "node_modules",
+    "__pycache__",
+    "dist",
+    "build",
+    ".venv",
+]
+
+line-length = 88
+indent-width = 4
+target-version = "py312"
+
+[tool.ruff.lint]
+# 啟用規則：E (Error), F (Pyflakes), I (isort), N (pep8-naming), W (Warning)
+select = ["E", "F", "I", "N", "W"]
+ignore = []
+
+# 允許自動修復
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.8",
+]

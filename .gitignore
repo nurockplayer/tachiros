@@ -1,0 +1,39 @@
+# --- System & IDE ---
+*.DS_Store
+Thumbs.db
+*.swp
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# --- Python (FastAPI/Worker) ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+.python-version
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+dist/
+build/
+
+# --- Node / Frontend (Next.js) ---
+node_modules/
+.next/
+out/
+build/
+.pnpm-debug.log*
+*.tsbuildinfo
+
+# --- Docker ---
+.docker-compose.override.yml
+
+# --- Environment & Secrets ---
+.env
+.env*.local
+!.env.example
+*.pfx
+*.p12
+certs/

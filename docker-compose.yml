@@ -1,0 +1,80 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: market-tsdb
+    restart: always
+    environment:
+      POSTGRES_DB: market
+      POSTGRES_USER: market
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-market}
+      TZ: Asia/Taipei
+    ports:
+      - "5432:5432"
+    volumes:
+      - tsdb_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    container_name: market-redis
+    restart: always
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: market-backend
+    ports:
+      - "8000:8000"
+    restart: always
+    depends_on:
+      - timescaledb
+      - redis
+    environment:
+      TZ: Asia/Taipei
+      DATABASE_URL: postgresql://market:${POSTGRES_PASSWORD:-market}@timescaledb:5432/market
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./backend/app:/app/app
+
+  kline_worker:
+    build:
+      context: ./backend/worker
+      dockerfile: Dockerfile
+    container_name: market-kline-worker
+    restart: always
+    depends_on:
+      - timescaledb
+      - redis
+    environment:
+      TZ: Asia/Taipei
+      DATABASE_URL: postgresql://market:${POSTGRES_PASSWORD:-market}@timescaledb:5432/market
+      REDIS_URL: redis://redis:6379
+      FUBON_ID: ${FUBON_ID}
+      FUBON_PASSWORD: ${FUBON_PASSWORD}
+      FUBON_CERT_PATH: /certs/fubon.pfx   # 憑證在容器內的路徑
+      FUBON_CERT_PASS: ${FUBON_CERT_PASS}
+      FUGLE_API_KEY: ${FUGLE_API_KEY}
+    volumes:
+      - ./certs:/certs:ro                            # 掛載整個資料夾，避免單一檔案缺失導致報錯
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=http://localhost:8000  # 給瀏覽器用的絕對路徑
+    container_name: market-frontend
+    ports:
+      - "3000:3000"
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      - API_URL=http://backend:8000                 # 給伺服器端內部存取用的路徑
+
+volumes:
+  tsdb_data:
