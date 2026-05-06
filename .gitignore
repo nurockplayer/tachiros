@@ -29,6 +29,7 @@ build/
 
 # --- Docker ---
 .docker-compose.override.yml
+log/
 
 # --- Environment & Secrets ---
 .env
@@ -37,3 +38,5 @@ build/
 *.pfx
 *.p12
 certs/
+fubon_neo-*.whl
+fubon_neo-*.zip

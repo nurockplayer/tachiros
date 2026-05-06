@@ -1,8 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#     "fubon-neo>=0.3.0",
-#     "fugle-marketdata-py>=0.0.6",
+#     "fugle-marketdata>=0.0.6",
 #     "asyncpg>=0.29.0",
 #     "redis>=5.0.0",
 # ]
@@ -35,7 +34,15 @@ from datetime import datetime, timedelta, timezone
 
 import asyncpg
 import redis.asyncio as aioredis
-from fubon_neo.sdk import FubonSDK, Mode
+
+from fubon_adapter import (
+    FubonConfig,
+    create_sdk,
+    init_realtime,
+    is_sdk_available,
+    log_login_result,
+    login_sdk,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -55,10 +62,16 @@ FUBON_ID = os.getenv("FUBON_ID")
 FUBON_PASSWORD = os.getenv("FUBON_PASSWORD")
 FUBON_CERT_PATH = os.getenv("FUBON_CERT_PATH", "/certs/fubon.pfx")
 FUBON_CERT_PASS = os.getenv("FUBON_CERT_PASS")
+FUBON_SECRET_KEY = os.getenv("FUBON_SECRET_KEY")
 FUGLE_API_KEY = os.getenv("FUGLE_API_KEY")
 
 SYMBOLS = ["TXFR1", "MXFR1"]
+REST_PRODUCT_BY_SYMBOL = {
+    "TXFR1": "TXF",
+    "MXFR1": "MXF",
+}
 RECENT_BAR_COUNT = 600
+TAIPEI_TZ = timezone(timedelta(hours=8))
 
 
 # ── 1m K棒聚合器 ──────────────────────────────────────────────────────────────
@@ -120,6 +133,12 @@ class KBarAggregator:
 # ── DB helpers ────────────────────────────────────────────────────────────────
 
 
+def _parse_ts(value: datetime | str) -> datetime:
+    if isinstance(value, datetime):
+        return value
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
 async def upsert_1m(pool: asyncpg.Pool, bar: dict) -> None:
     await pool.execute(
         """
@@ -132,7 +151,7 @@ async def upsert_1m(pool: asyncpg.Pool, bar: dict) -> None:
             close  = EXCLUDED.close,
             volume = EXCLUDED.volume
         """,
-        bar["ts"],
+        _parse_ts(bar["ts"]),
         bar["symbol"],
         bar["open"],
         bar["high"],
@@ -153,7 +172,7 @@ async def bulk_insert_1m(pool: asyncpg.Pool, rows: list[dict]) -> None:
         """,
         [
             (
-                r["ts"],
+                _parse_ts(r["ts"]),
                 r["symbol"],
                 r["open"],
                 r["high"],
@@ -191,13 +210,20 @@ async def _push_recent_1m(redis: aioredis.Redis, bar: dict) -> None:
 def _fetch_intraday_candles(restfutopt, symbol: str) -> list[dict]:
     """
     抓今日盤中 K棒（1m resolution）。
-    fubon_neo REST endpoint: restfutopt.intraday.candles(symbol=symbol, resolution="1")
+    fubon_neo REST endpoint: restfutopt.intraday.candles(symbol=contract, timeframe="1")
     回傳欄位：open, high, low, close, volume, timestamp（Unix ms）
     """
     try:
-        result = restfutopt.intraday.candles(symbol=symbol, resolution="1")
+        rest_symbol = _resolve_rest_contract_symbol(restfutopt, symbol)
+        if not rest_symbol:
+            log.warning("[%s] 找不到 REST 可用的近月契約，略過今日 K棒回填", symbol)
+            return []
+        if rest_symbol != symbol:
+            log.info("[%s] REST 回填使用契約代碼：%s", symbol, rest_symbol)
+
+        result = restfutopt.intraday.candles(symbol=rest_symbol, timeframe="1")
         bars = []
-        for item in result.data if hasattr(result, "data") else result:
+        for item in _extract_result_rows(result):
             # timestamp 可能是 Unix ms 或 ISO string
             ts_raw = item.get("timestamp") or item.get("date") or item.get("time")
             if isinstance(ts_raw, (int, float)):
@@ -221,7 +247,87 @@ def _fetch_intraday_candles(restfutopt, symbol: str) -> list[dict]:
         return []
 
 
-async def backfill(sdk: FubonSDK, pool: asyncpg.Pool) -> None:
+def _resolve_rest_contract_symbol(restfutopt, symbol: str) -> str | None:
+    product = REST_PRODUCT_BY_SYMBOL.get(symbol)
+    if product is None:
+        return symbol
+
+    for session in _rest_session_candidates():
+        try:
+            kwargs = {
+                "type": "FUTURE",
+                "exchange": "TAIFEX",
+                "product": product,
+            }
+            if session:
+                kwargs["session"] = session
+
+            result = restfutopt.intraday.tickers(**kwargs)
+            rows = _extract_result_rows(result)
+            contract = _select_nearest_contract(rows)
+            if contract:
+                return contract
+        except Exception as e:
+            log.warning(
+                "[%s] 查詢 REST 契約列表失敗（session=%s）：%s",
+                symbol,
+                session or "-",
+                e,
+            )
+
+    return None
+
+
+def _rest_session_candidates() -> list[str | None]:
+    now = datetime.now(TAIPEI_TZ)
+    hhmm = now.hour * 100 + now.minute
+    if hhmm >= 1500 or hhmm < 500:
+        return ["AFTERHOURS", "REGULAR", None]
+    return ["REGULAR", "AFTERHOURS", None]
+
+
+def _select_nearest_contract(rows: list[dict]) -> str | None:
+    today = datetime.now(TAIPEI_TZ).date()
+    candidates = []
+    fallback = None
+
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        symbol = row.get("symbol")
+        if not symbol:
+            continue
+        fallback = fallback or symbol
+
+        end_date_text = row.get("endDate") or row.get("settlementDate")
+        if not end_date_text:
+            continue
+
+        try:
+            end_date = datetime.fromisoformat(str(end_date_text)).date()
+        except ValueError:
+            continue
+
+        if end_date >= today:
+            candidates.append((end_date, symbol))
+
+    if candidates:
+        return sorted(candidates, key=lambda item: item[0])[0][1]
+    return fallback
+
+
+def _extract_result_rows(result) -> list[dict]:
+    payload = result.data if hasattr(result, "data") else result
+    if isinstance(payload, dict):
+        rows = payload.get("data") or []
+    else:
+        rows = payload or []
+    if isinstance(rows, list):
+        return rows
+    return list(rows)
+
+
+async def backfill(sdk: object, pool: asyncpg.Pool) -> None:
     """
     補齊今日盤中 1m K棒。
     歷史多日資料目前 fubon_neo 只提供當日 intraday，未來可擴充。
@@ -332,14 +438,31 @@ async def main() -> None:
 
     try:
         # 雙模判斷：優先富邦，次之富果
-        if os.path.exists(FUBON_CERT_PATH) and FUBON_ID and FUBON_PASSWORD:
+        has_fubon_credentials = (
+            os.path.exists(FUBON_CERT_PATH)
+            and FUBON_ID
+            and (FUBON_PASSWORD or FUBON_SECRET_KEY)
+        )
+        has_fubon_sdk = is_sdk_available()
+
+        if has_fubon_credentials and has_fubon_sdk:
             log.info("檢測到富邦憑證，啟動 Fubon Neo 模式...")
             await _run_fubon_mode(pool, redis)
+        elif has_fubon_credentials and not has_fubon_sdk:
+            log.warning("檢測到富邦憑證，但未安裝 fubon_neo SDK，改用 Fugle API 模式。")
+            if FUGLE_API_KEY:
+                await _run_fugle_mode(pool, redis)
+            else:
+                log.warning("缺少 fubon_neo SDK 且未設定 Fugle API Key，Worker 進入閒置模式。")
+                while True:
+                    await asyncio.sleep(3600)
         elif FUGLE_API_KEY:
             log.info("未檢測到憑證，切換至 Fugle API 模式...")
             await _run_fugle_mode(pool, redis)
         else:
-            log.error("錯誤：找不到有效的富邦憑證或 Fugle API Key，Worker 停止運作。")
+            log.warning("找不到有效的富邦憑證或 Fugle API Key，Worker 進入閒置模式。")
+            while True:
+                await asyncio.sleep(3600)
     finally:
         await pool.close()
         await redis.aclose()
@@ -407,9 +530,11 @@ async def _run_fugle_mode(pool: asyncpg.Pool, redis: aioredis.Redis) -> None:
 
 
 async def _run_fubon_mode(pool: asyncpg.Pool, redis: aioredis.Redis) -> None:
-    sdk = FubonSDK()
-    sdk.login(FUBON_ID, FUBON_PASSWORD, FUBON_CERT_PATH, FUBON_CERT_PASS)
-    sdk.init_realtime(Mode.Speed)
+    config = FubonConfig.from_env()
+    sdk = create_sdk()
+    login_result = login_sdk(sdk, config)
+    log_login_result(login_result, log, login_required=config.login_required)
+    init_realtime(sdk)
 
     # 歷史回填（今日盤中）
     await backfill(sdk, pool)

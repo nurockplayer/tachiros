@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-COPY main.py .
+COPY main.py fubon_adapter.py ./
 
 # uv run 會自動讀 inline script metadata 並安裝依賴
 CMD ["uv", "run", "main.py"]

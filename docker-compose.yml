@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-market}
       TZ: Asia/Taipei
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - tsdb_data:/var/lib/postgresql/data
       - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -20,7 +20,7 @@ services:
     restart: always
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT:-6379}:6379"
 
   backend:
     build:
@@ -41,10 +41,19 @@ services:
       - ./backend/app:/app/app
 
   kline_worker:
+    platform: linux/amd64
     build:
       context: ./backend/worker
       dockerfile: Dockerfile
     container_name: market-kline-worker
+    command:
+      [
+        "uv",
+        "run",
+        "--with",
+        "/sdk/fubon_neo-2.2.8-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "main.py",
+      ]
     restart: always
     depends_on:
       - timescaledb
@@ -55,11 +64,14 @@ services:
       REDIS_URL: redis://redis:6379
       FUBON_ID: ${FUBON_ID}
       FUBON_PASSWORD: ${FUBON_PASSWORD}
-      FUBON_CERT_PATH: /certs/fubon.pfx   # 憑證在容器內的路徑
+      FUBON_CERT_PATH: ${FUBON_CERT_PATH:-/certs/fubon.pfx}   # 憑證在容器內的路徑
       FUBON_CERT_PASS: ${FUBON_CERT_PASS}
+      FUBON_SECRET_KEY: ${FUBON_SECRET_KEY}
+      FUBON_LOGIN_REQUIRED: ${FUBON_LOGIN_REQUIRED:-false}
       FUGLE_API_KEY: ${FUGLE_API_KEY}
     volumes:
       - ./certs:/certs:ro                            # 掛載整個資料夾，避免單一檔案缺失導致報錯
+      - ./fubon_neo-2.2.8-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl:/sdk/fubon_neo-2.2.8-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl:ro
 
   frontend:
     build:
