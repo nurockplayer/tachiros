@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:24.24.0-alpine
 WORKDIR /app
 
 # 接收來自 docker-compose 的建置參數
